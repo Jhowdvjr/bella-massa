@@ -13,12 +13,23 @@
     <h1>Bella Massa</h1>
     <nav aria-label="Principal">
       <a href="#cardapio">Cardápio</a>
+      <a href="#reserva">Reservas</a>
+      <a href="#sobre">Sobre</a>
       <a href="cadastro.html">Cadastro</a>
     </nav>
   </header>
 
   <div class="destaque">
-    <p class="slogan">Massa fresca todos os dias</p>
+    <div class="destaque-texto">
+      <p class="selo">10 anos de tradição</p>
+      <p class="slogan">Massa fresca <em>todos os dias</em></p>
+      <p class="chamada">Massa artesanal, ingredientes selecionados e muito carinho em cada pedaço.</p>
+      <p class="acoes">
+        <a class="botao" href="#cardapio">Ver cardápio</a>
+        <a class="botao botao-contorno" href="#reserva">Reservar mesa</a>
+      </p>
+    </div>
+    <img class="destaque-pizza" src="img/margherita.svg" alt="" width="200" height="200">
   </div>
 
   <main>
@@ -26,31 +37,37 @@
       <h2 id="titulo-cardapio">Cardápio</h2>
       <ul class="cardapio">
         <li class="pizza">
+          <img src="img/margherita.svg" alt="" width="200" height="200">
           <h3>Margherita</h3>
           <p class="preco">R$ 45,00</p>
           <p class="ingredientes">Molho de tomate, muçarela, tomate e manjericão fresco</p>
         </li>
         <li class="pizza">
+          <img src="img/calabresa.svg" alt="" width="200" height="200">
           <h3>Calabresa</h3>
           <p class="preco">R$ 47,00</p>
           <p class="ingredientes">Molho de tomate, muçarela, calabresa fatiada e cebola</p>
         </li>
         <li class="pizza">
+          <img src="img/portuguesa.svg" alt="" width="200" height="200">
           <h3>Portuguesa</h3>
           <p class="preco">R$ 52,00</p>
           <p class="ingredientes">Muçarela, presunto, ovo, cebola, ervilha e azeitona</p>
         </li>
         <li class="pizza">
+          <img src="img/frango.svg" alt="" width="200" height="200">
           <h3>Frango com Catupiry</h3>
           <p class="preco">R$ 54,00</p>
           <p class="ingredientes">Molho de tomate, frango desfiado, Catupiry e milho</p>
         </li>
         <li class="pizza">
+          <img src="img/queijos.svg" alt="" width="200" height="200">
           <h3>Quatro Queijos</h3>
           <p class="preco">R$ 56,00</p>
           <p class="ingredientes">Muçarela, provolone, parmesão e gorgonzola</p>
         </li>
         <li class="pizza">
+          <img src="img/pepperoni.svg" alt="" width="200" height="200">
           <h3>Pepperoni</h3>
           <p class="preco">R$ 58,00</p>
           <p class="ingredientes">Molho de tomate, muçarela, pepperoni e orégano</p>
@@ -96,6 +113,12 @@
       <a class="botao" href="https://wa.me/5511999990000?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
       <p class="telefone">(11) 99999-0000</p>
     </section>
+
+    <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre</h2>
+      <p>Há 10 anos, a Bella Massa transforma tradição em sabor, levando até você o verdadeiro prazer de uma boa pizza.</p>
+      <p>Nossas massas são artesanais, preparadas com dedicação, cuidado e ingredientes selecionados. Cada pizza é feita com carinho, pensando em proporcionar a você uma experiência única a cada pedaço.</p>
+    </section>
   </main>
 
   <footer>
@@ -104,6 +127,20 @@
 
   <script>
     const form = document.getElementById("form-reserva");
+
+    // A reserva fica escondida até a pessoa clicar em um link para ela
+    const reserva = document.getElementById("reserva");
+    reserva.hidden = location.hash !== "#reserva";
+    if (!reserva.hidden) reserva.scrollIntoView();
+    document.querySelectorAll('a[href="#reserva"]').forEach((link) => {
+      link.addEventListener("click", () => { reserva.hidden = false; });
+    });
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#reserva") {
+        reserva.hidden = false;
+        reserva.scrollIntoView();
+      }
+    });
 
     // Impede a escolha de datas que já passaram
     const hoje = new Date();
