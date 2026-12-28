@@ -5,6 +5,25 @@ const dadosCliente = document.getElementById("dados");
 const sair = document.getElementById("sair");
 const formSenha = document.getElementById("form-senha");
 const esqueci = document.getElementById("esqueci");
+const editar = document.getElementById("editar");
+const cancelar = document.getElementById("cancelar");
+const excluir = document.getElementById("excluir");
+const tituloFicha = document.getElementById("titulo-ficha");
+const linhaConsentimento = document.getElementById("linha-consentimento");
+
+// Cadastro já salvo do cliente logado, se houver
+let clienteAtual = null;
+
+// O mesmo formulário serve para criar e para editar
+function prepararFicha(editando) {
+  formCadastro.reset();
+  cpf.setCustomValidity("");
+  tituloFicha.textContent = editando ? "Altere o que precisar e salve." : "Falta pouco: complete seu cadastro.";
+  // O consentimento já foi dado quando o cadastro foi criado
+  linhaConsentimento.hidden = editando;
+  formCadastro.elements.consentimento.required = !editando;
+  cancelar.hidden = !editando;
+}
 
 // O link do e-mail volta para esta página com estas informações no endereço.
 // Precisam ser lidas antes de o Supabase limpá-las.
@@ -39,7 +58,8 @@ cpf.addEventListener("input", () => {
 
 // Mostra a parte certa da página: entrar, completar cadastro ou meus dados
 async function atualizar() {
-  formConta.hidden = formCadastro.hidden = formSenha.hidden = dadosCliente.hidden = sair.hidden = true;
+  formConta.hidden = formCadastro.hidden = formSenha.hidden = dadosCliente.hidden = sair.hidden = editar.hidden = excluir.hidden = true;
+  clienteAtual = null;
 
   const { data: { session } } = await banco.auth.getSession();
   if (!session) {
@@ -52,16 +72,21 @@ async function atualizar() {
     return;
   }
 
+  excluir.hidden = false;
+
   const { data: cliente, error } = await banco.from("clientes").select().maybeSingle();
   if (error) {
     aviso.textContent = "Não foi possível carregar seus dados. Tente de novo.";
     return;
   }
   if (!cliente) {
+    prepararFicha(false);
     formCadastro.hidden = false;
     return;
   }
 
+  clienteAtual = cliente;
+  editar.hidden = false;
   dadosCliente.replaceChildren();
   [
     ["Nome", cliente.nome],
@@ -115,14 +140,17 @@ formCadastro.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   const campos = formCadastro.elements;
   aviso.textContent = "Salvando...";
-  const { error } = await banco.from("clientes").insert({
+  const ficha = {
     nome: campos.nome.value.trim(),
     telefone: campos.telefone.value.replace(/\D/g, ""),
     cpf: campos.cpf.value.replace(/\D/g, ""),
     endereco: campos.endereco.value.trim(),
-    aniversario: campos.aniversario.value,
-    consentimento: campos.consentimento.checked
-  });
+    aniversario: campos.aniversario.value
+  };
+  const editando = clienteAtual !== null;
+  const { error } = editando
+    ? await banco.from("clientes").update(ficha).eq("id", clienteAtual.id).select("id").single()
+    : await banco.from("clientes").insert({ ...ficha, consentimento: campos.consentimento.checked });
 
   if (error) {
     aviso.textContent = error.code === "23505"
@@ -131,7 +159,7 @@ formCadastro.addEventListener("submit", async (evento) => {
     return;
   }
   formCadastro.reset();
-  aviso.textContent = "Cadastro salvo!";
+  aviso.textContent = editando ? "Cadastro atualizado!" : "Cadastro salvo!";
   atualizar();
 });
 
@@ -167,6 +195,39 @@ formSenha.addEventListener("submit", async (evento) => {
   recuperando = false;
   formSenha.reset();
   aviso.textContent = "Senha alterada!";
+  atualizar();
+});
+
+editar.addEventListener("click", () => {
+  prepararFicha(true);
+  const campos = formCadastro.elements;
+  ["nome", "telefone", "cpf", "endereco", "aniversario"].forEach((nome) => {
+    campos[nome].value = clienteAtual[nome];
+  });
+  dadosCliente.hidden = editar.hidden = true;
+  formCadastro.hidden = false;
+  aviso.textContent = "";
+  campos.nome.focus();
+});
+
+cancelar.addEventListener("click", () => {
+  aviso.textContent = "";
+  atualizar();
+});
+
+excluir.addEventListener("click", async () => {
+  if (!confirm("Excluir sua conta? Seu cadastro e seu e-mail serão apagados. Não dá para desfazer.")) return;
+  excluir.disabled = true;
+  aviso.textContent = "Excluindo...";
+  const { error } = await banco.rpc("excluir_minha_conta");
+  excluir.disabled = false;
+  if (error) {
+    aviso.textContent = "Não foi possível excluir. Tente de novo.";
+    return;
+  }
+  // A conta não existe mais: basta limpar o acesso guardado neste navegador
+  await banco.auth.signOut({ scope: "local" });
+  aviso.textContent = "Sua conta foi excluída.";
   atualizar();
 });
 

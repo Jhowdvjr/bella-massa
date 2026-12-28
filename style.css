@@ -463,3 +463,69 @@ h2::after {
 #form-reserva .botao {
   justify-self: center;
 }
+
+.botao-link.perigo {
+  color: #ff8a7a;
+}
+
+/* Ações secundárias com aparência de botão */
+.botao-link {
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--azul);
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.botao-link:hover {
+  background: var(--azul);
+  color: #06101c;
+}
+
+.botao-link:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.botao-link.perigo {
+  border-color: #ff8a7a;
+}
+
+.botao-link.perigo:hover {
+  background: #ff8a7a;
+  color: #2a0a05;
+}
+
+/* Salvar e Cancelar do mesmo tamanho dos outros botões */
+#form-cadastro .acoes {
+  justify-content: center;
+}
+
+#form-cadastro .botao {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+/* Respiro entre o formulário e os botões da conta */
+section > p.acoes {
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Textos longos, como e-mail, quebram a linha no celular */
+.horario dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.horario dt {
+  white-space: nowrap;
+}
