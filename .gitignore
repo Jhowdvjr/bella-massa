@@ -18,3 +18,8 @@ Desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Dependências e arquivos temporários do Supabase
+node_modules/
+supabase/.temp/
+supabase/.branches/

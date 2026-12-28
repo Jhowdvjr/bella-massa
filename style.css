@@ -256,3 +256,41 @@ footer {
     font-size: 1.5rem;
   }
 }
+
+.topo nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.inteiro {
+  grid-column: 1 / -1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.acoes .botao {
+  flex: 1 1 14rem;
+}
+
+.botao-link {
+  background: none;
+  border: 0;
+  color: var(--azul);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.aviso {
+  margin-bottom: 1rem;
+  color: var(--azul-claro);
+}
