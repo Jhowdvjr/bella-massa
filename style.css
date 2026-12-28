@@ -1,11 +1,11 @@
 :root {
-  --fundo: #15110f;
-  --superficie: #211a17;
-  --linha: #3a2e28;
+  --fundo: #1e1a18;
+  --superficie: #2b2522;
+  --linha: #453b35;
   --texto: #f7efe9;
   --texto-suave: #c0b0a6;
-  --laranja: #ff7a1a;
-  --laranja-claro: #ff9547;
+  --azul: #4a9eff;
+  --azul-claro: #74b5ff;
 }
 
 * {
@@ -50,7 +50,7 @@ body {
 }
 
 .topo h1 {
-  color: var(--laranja);
+  color: var(--azul);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.5rem, 6vw, 2rem);
   line-height: 1.1;
@@ -65,7 +65,7 @@ body {
 }
 
 .topo nav a:hover {
-  color: var(--laranja);
+  color: var(--azul);
 }
 
 .topo nav a:focus-visible {
@@ -77,7 +77,7 @@ body {
 .destaque {
   padding: 4.5rem 1.25rem 4rem;
   text-align: center;
-  background: radial-gradient(ellipse at top, #5a2708 0%, var(--fundo) 70%);
+  background: radial-gradient(ellipse at top, #0f3d75 0%, var(--fundo) 70%);
 }
 
 .slogan {
@@ -127,7 +127,7 @@ h2 {
 }
 
 .preco {
-  color: var(--laranja);
+  color: var(--azul);
   font-size: 1.1rem;
   font-weight: 700;
   white-space: nowrap;
@@ -174,7 +174,7 @@ h2 {
   background: var(--superficie);
   color: var(--texto);
   color-scheme: dark;
-  border: 1px solid #857064;
+  border: 1px solid #8c7b70;
   border-radius: 10px;
   font: inherit;
 }
@@ -184,7 +184,7 @@ h2 {
 }
 
 .campo input:focus-visible {
-  outline: 3px solid var(--laranja);
+  outline: 3px solid var(--azul);
   outline-offset: 1px;
 }
 
@@ -204,8 +204,8 @@ h2 {
 .botao {
   display: block;
   padding: 1.25rem 1.5rem;
-  background: var(--laranja);
-  color: #1b0d03;
+  background: var(--azul);
+  color: #06101c;
   border-radius: 14px;
   font-size: 1.35rem;
   font-weight: 700;
@@ -214,7 +214,7 @@ h2 {
 }
 
 .botao:hover {
-  background: var(--laranja-claro);
+  background: var(--azul-claro);
 }
 
 .botao:focus-visible {
