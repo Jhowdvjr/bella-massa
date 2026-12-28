@@ -1,0 +1,258 @@
+:root {
+  --fundo: #15110f;
+  --superficie: #211a17;
+  --linha: #3a2e28;
+  --texto: #f7efe9;
+  --texto-suave: #c0b0a6;
+  --laranja: #ff7a1a;
+  --laranja-claro: #ff9547;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Evita que o cabeçalho fixo cubra o título ao clicar no link */
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Cabeçalho fixo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.5rem max(1.25rem, calc((100% - 960px) / 2 + 1.25rem));
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo h1 {
+  color: var(--laranja);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.1;
+}
+
+.topo nav a {
+  display: block;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.topo nav a:hover {
+  color: var(--laranja);
+}
+
+.topo nav a:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 4px;
+}
+
+/* Destaque com o slogan */
+.destaque {
+  padding: 4.5rem 1.25rem 4rem;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #5a2708 0%, var(--fundo) 70%);
+}
+
+.slogan {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  line-height: 1.1;
+}
+
+/* Seções */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section {
+  padding: 2rem 0;
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+/* Cardápio */
+.cardapio {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.pizza {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+
+.pizza h3 {
+  font-size: 1.2rem;
+}
+
+.preco {
+  color: var(--laranja);
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ingredientes {
+  grid-column: 1 / -1;
+  color: var(--texto-suave);
+}
+
+/* Horário */
+.horario div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.horario dd {
+  color: var(--texto-suave);
+}
+
+/* Reserva */
+.reserva {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campo {
+  min-width: 0;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--superficie);
+  color: var(--texto);
+  color-scheme: dark;
+  border: 1px solid #857064;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.campo input::placeholder {
+  color: var(--texto-suave);
+}
+
+.campo input:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 1px;
+}
+
+.reserva .botao {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Pedido */
+.pedido {
+  padding: 3rem 0 4rem;
+  text-align: center;
+}
+
+.botao {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  background: var(--laranja);
+  color: #1b0d03;
+  border-radius: 14px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.botao:hover {
+  background: var(--laranja-claro);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 4px;
+}
+
+.telefone {
+  margin-top: 1rem;
+  color: var(--texto-suave);
+}
+
+footer {
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Telas maiores */
+@media (min-width: 640px) {
+  .cardapio {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reserva {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reserva .botao {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+  }
+
+  .botao {
+    display: inline-block;
+    padding: 1.4rem 3.5rem;
+    font-size: 1.5rem;
+  }
+}
